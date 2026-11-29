@@ -224,10 +224,14 @@ local function Get_DxO_app()
     if params.DxO_exec:find("3") then
         params.DxO_version = '3'
     end
-    if params.DxO_exec:find("4") or params.DxO_exec:find("5") then
+    if params.DxO_exec:find("4") or params.DxO_exec:find("5") or params.DxO_exec:find("6") then
         params.DxO_version = '4'
         if params.DxO_exec:find("5") then
             params.DxO_version = '5'
+        else
+            if params.DxO_exec:find("6") then
+                params.DxO_version = '6'
+            end
         end
         params.DxO_staging = df.sanitize_filename(dt.preferences.read(mod, "DxOStagingFolder", "string"))
         -- remove single quotes from folder name
@@ -387,7 +391,7 @@ end
 -- ************************************************
 -- Run DxO_pureRAW v4/5
 
-local function run_pureRAW_v45()
+local function run_pureRAW_v456()
     --[[
 
     PureRAW version 4 continues to run in the background on completion of processing
@@ -416,14 +420,14 @@ local function run_pureRAW_v45()
     end
 
     -- create a new progress_bar displayed in darktable.gui.libs.backgroundjobs
-    DxO_job = dt.gui.create_job(_ "Running DxO_pureRAW v4 ...", true, stop_job)
+    DxO_job = dt.gui.create_job(_ "Running DxO_pureRAW v4/5/6 ...", true, stop_job)
 
     if dt.configuration.running_os == "macos" then
         -- open without -w (wait) option so control will come back immediately
         params.DxO_cmd = "open -a " .. params.DxO_cmd
     end
     if dt.configuration.running_os == "windows" then
-        params.DxO_cmd = "start " .. '"Run DxO pureRAW 4"' .. " " .. params.DxO_cmd
+        params.DxO_cmd = "start " .. '"Run DxO pureRAW 4/5/6"' .. " " .. params.DxO_cmd
     end
     params.DxO_cmd = params.DxO_cmd .. " " .. params.img_list
     dt.print_log('commandline: ' .. params.DxO_cmd)
@@ -659,7 +663,7 @@ local function start_processing()
     if params.DxO_version == '3' then
         rv = run_pureRAW_v3()
     else
-        rv = run_pureRAW_v45()
+        rv = run_pureRAW_v456()
     end
 
     if not (rv) then
