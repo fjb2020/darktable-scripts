@@ -616,6 +616,12 @@ local function start_processing()
     -- also build list of expected images being exported by DXO Pureraw for later import (pureRAW 4 only)
     --local today = os.date("*t")
     --local opfile_prefix = today.year .. string.format("%02d",today.month) .. string.format( "%02d",today.day)
+    -- params lives for the whole darktable session, so without this reset every
+    -- run re-sends all images from earlier runs along with the new selection
+    params.img_list = ""
+    params.img_table = {}
+    params.opfile_table = {}
+
     local process_images = {}
     local sel_errors = {}
     local non_raw_images = 0
